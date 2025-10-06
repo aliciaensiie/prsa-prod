@@ -1,0 +1,132 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "Scheme": {
+            "type": "string"
+        },
+        "tmax": {
+            "type": "integer" 
+        },
+        "timestep": {
+            "type": "number"
+        },
+        "potential_field_type": {
+            "type": "string",
+            "comment": "potential field type must be given and in {young, barrier, harmonic, null, image}"
+            
+        },
+
+        "field_coefficient": {
+            "type": "integer",
+            "comment": "this coefficient k wild be applied like V(x,y) = 1/k**2 (x**2 + y**2) for an harmonic field"
+        
+        },
+
+        "image_path": {
+            "type": "string",
+            "comment": "the image should represent the field that you want"
+            
+        },
+
+        "max_potential":{
+            "type": "number",
+            "comment": "the maximum potential that your potential field will have"
+        },
+
+        "barrier_width":{
+            "type": "integer"
+        },
+
+        "ini_state_type":{
+            "type": "string",
+            "comment": "initial state type must be given and in {gaussian, harmonic}"
+        },
+
+        "x0": {
+            "type": "number"
+        },
+        "y0": {
+            "type": "number"
+        },
+        "normalisation_coefficient": {
+            "type": "number",
+            "comment": "coefficient that normalise the initial state, if not given field generator will normalise"
+        },
+        "pulsation": {
+            "type": "number"
+
+        },
+
+        "gaussian_width":{
+            "type": "number"
+        },
+        
+        "vx0": {
+            "type": "number"
+        },
+        "vy0": {
+            "type": "number"
+        },
+
+        "x_quantum_number":{
+            "type": "array",
+            "items":{
+                "type": "integer",
+                "comment": "if more than 1 element the field generator will superpose the states tuple are"
+            }
+        },
+
+        "y_quantum_number":{
+            "type": "array",
+            "items":{
+                "type": "integer",
+                "comment": "if more than 1 element the field generator will superpose the states"
+            }
+        },
+
+        "weight":{
+            "type": "array",
+            "items":{
+                "type": "number",
+                "comment": "if more than 1 element the field generator will superpose the states"
+            }
+        },
+
+        
+        "xmin": {
+            "type": "integer"
+        },
+        "xmax": {
+            "type": "integer"
+        },
+        "nx": {
+            "type": "integer"
+        },
+        "ymin": {
+            "type": "integer"
+        },
+        "ymax": {
+            "type": "integer"
+        },
+        "ny": {
+            "type": "integer"
+        }
+    },
+    "required": [
+        "id",
+        "Scheme",
+        "tmax",
+        "timestep",
+        "potential_field_type",
+        "ini_state_type"
+    ]
+}
+    
+
+    
+
+

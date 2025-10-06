@@ -1,0 +1,19 @@
+{
+    "id": "end",
+    "Scheme": "CTCS",
+    "tmax": 5,
+    "timestep": 0.0005,
+    "potential_field_type": "image",
+    "image_path": "json/end.png",
+    "ini_state_type": "gaussian",
+    "x0": -8,
+    "y0": -8,
+    "normalisation_coefficient": 1,
+    "pulsation": 4,
+    "vx0": 2,
+    "vy0": 2,
+    "xmin": -10,
+    "xmax": 10,
+    "ymin": -10,
+    "ymax": 10
+  }

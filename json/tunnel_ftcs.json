@@ -1,0 +1,23 @@
+{
+    "id": "tunnelFTCS",
+    "Scheme": "FTCS",
+    "tmax": 10,
+    "timestep": 0.000025,
+    "potential_field_type": "barrier",
+    "ini_state_type": "gaussian",
+    "normalisation_coefficient": 0.399,
+    "x0": -3,
+    "y0": 0,
+    "vx0": 2,
+    "vy0": 0,
+    "pulsation": 2,
+    "xmin": -10,
+    "xmax": 10,
+    "ymin": -10,
+    "ymax": 10,
+    "nx": 101,
+    "ny": 101,
+    "barrier_width": 5,
+    "max_potential": 0.8
+  }
+  

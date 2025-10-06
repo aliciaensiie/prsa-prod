@@ -1,0 +1,20 @@
+{
+    "id": "youngBTCS",
+    "Scheme": "BTCS",
+    "tmax": 200,
+    "timestep": 0.0005,
+    "potential_field_type": "young",
+    "ini_state_type": "gaussian",
+    "normalisation_coefficient": 0.399,
+    "x0": 0,
+    "y0": -5,
+    "vx0": 0,
+    "vy0": 5,
+    "pulsation": 2,
+    "xmin": -10,
+    "xmax": 10,
+    "ymin": -10,
+    "ymax": 10,
+    "nx": 101,
+    "ny": 101
+  }

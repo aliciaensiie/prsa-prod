@@ -1,0 +1,21 @@
+{
+    "id": "2dhoFTCS",
+    "Scheme": "FTCS",
+    "tmax": 10,
+    "timestep": 0.000025,
+    "potential_field_type": "harmonic",
+    "ini_state_type": "gaussian",
+    "normalisation_coefficient": 0.399,
+    "x0": 0,
+    "y0": 0,
+    "vx0": 0,
+    "vy0": 0,
+    "pulsation": 2.06,
+    "xmin": -10,
+    "xmax": 10,
+    "ymin": -10,
+    "ymax": 10,
+    "nx": 101,
+    "ny": 101
+  }
+  

@@ -1,0 +1,36 @@
+Please make a copy of this json to create a new one and fill
+fields as you wish for experimentation.
+
+Be carrefull to fill required keys !
+
+For more details see /json/template.json
+
+{
+    "id": "",
+    "Scheme": "",
+    "tmax": ,
+    "timestep": ,
+    "potential_field_type": "",
+    "field_coefficient": ,
+    "image_path": "",
+    "max_potential": ,
+    "barrier_width": ,
+    "ini_state_type": "",
+    "x0": ,
+    "y0": ,
+    "normalisation_coefficient": ,
+    "pulsation": ,
+    "gaussian_width": ,
+    "vx0": ,
+    "vy0": ,
+    "x_quantum_number": [],
+    "y_quantum_number": [],
+    "weight": [],
+    "xmin": ,
+    "xmax": ,
+    "nx": ,
+    "ymin": ,
+    "ymax": ,
+    "ny": 
+  }
+  

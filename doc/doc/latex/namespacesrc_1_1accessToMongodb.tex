@@ -1,0 +1,184 @@
+\doxysection{src.\+access\+To\+Mongodb Namespace Reference}
+\hypertarget{namespacesrc_1_1accessToMongodb}{}\label{namespacesrc_1_1accessToMongodb}\index{src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_aeb181e120c083e402d742b84dff4634b}{is\+\_\+conflicting\+\_\+collection}} (id, hash)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_aa16fbd9d46f2eb6dda99e8448ee2a706}{write\+\_\+json}} (data, hash)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a7423437d296b7aeee99900d83bf785dd}{write\+\_\+potential}} (id\+\_\+run, matrix)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a1d1b967dee707b445223260b5ddcb7df}{read\+\_\+potential}} (id\+\_\+run)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a76b6c69bce799c6a786c62c1972aec71}{write\+\_\+information\+\_\+state}} (id\+\_\+run, matrix\+\_\+reel, matrix\+\_\+img, dt, norm)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a7a4fc45bdeef1ff413760a7b7ecbe5ca}{read\+\_\+information\+\_\+state}} (id\+\_\+run, dt)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a498b0593fef3c8e6d4c4ffa5984b8f63}{read\+\_\+all\+\_\+informations\+\_\+states}} (id\+\_\+run)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a90948fb6f060ffc0450228145d67ffd1}{avancement}} (id\+\_\+run)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a2aee2ef7a1ee2dd2c8970963683809ea}{get\+\_\+solver\+\_\+properties}} (id\+\_\+run)
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a3ec9ed09eae31e702144d886c1949808}{clean}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a8a71f6d6a07fc5c86a34ed84a907e6d9}{username}}
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a922e064eb29699ce9eed5aaa191140e2}{password}}
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_ad695c9901d64995e2c685fd9c26199e3}{host}}
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_aa70e35a7271e1014dce91e4bb5e3b3bf}{dbname}}
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a83b4e3c9b2b3aec10bd6342a38843a4a}{client}} = Mongo\+Client(\textquotesingle{}mongodb\+://\%s\+:\%s@\%s/\%s\textquotesingle{} \% (\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a8a71f6d6a07fc5c86a34ed84a907e6d9}{username}}, \mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a922e064eb29699ce9eed5aaa191140e2}{password}}, \mbox{\hyperlink{namespacesrc_1_1accessToMongodb_ad695c9901d64995e2c685fd9c26199e3}{host}}, \mbox{\hyperlink{namespacesrc_1_1accessToMongodb_aa70e35a7271e1014dce91e4bb5e3b3bf}{dbname}}))
+\item 
+\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_ad08d497e1c606a8c13b7e8703cdfd52c}{db}} = \mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a83b4e3c9b2b3aec10bd6342a38843a4a}{client}}\mbox{[}\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_aa70e35a7271e1014dce91e4bb5e3b3bf}{dbname}}\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacesrc_1_1accessToMongodb_a90948fb6f060ffc0450228145d67ffd1}\label{namespacesrc_1_1accessToMongodb_a90948fb6f060ffc0450228145d67ffd1} 
+\index{src.accessToMongodb@{src.accessToMongodb}!avancement@{avancement}}
+\index{avancement@{avancement}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{avancement()}{avancement()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+avancement (\begin{DoxyParamCaption}\item[{}]{id\+\_\+run }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief donne le dt de la dernière slice enregistrée
+    @param id_run le numéro du run en cours
+    @return 0 si le run n'a pas encore de matrice associée, l'avancement dt sinon
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_a3ec9ed09eae31e702144d886c1949808}\label{namespacesrc_1_1accessToMongodb_a3ec9ed09eae31e702144d886c1949808} 
+\index{src.accessToMongodb@{src.accessToMongodb}!clean@{clean}}
+\index{clean@{clean}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{clean()}{clean()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+clean (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief supprime toutes les collections 
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_a2aee2ef7a1ee2dd2c8970963683809ea}\label{namespacesrc_1_1accessToMongodb_a2aee2ef7a1ee2dd2c8970963683809ea} 
+\index{src.accessToMongodb@{src.accessToMongodb}!get\_solver\_properties@{get\_solver\_properties}}
+\index{get\_solver\_properties@{get\_solver\_properties}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{get\_solver\_properties()}{get\_solver\_properties()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+get\+\_\+solver\+\_\+properties (\begin{DoxyParamCaption}\item[{}]{id\+\_\+run }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief donne les propriétés générales fixes
+    @param id_run le numéro du run en cours
+    @return les propriétés générales fixesdont le solver a besoin
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_aeb181e120c083e402d742b84dff4634b}\label{namespacesrc_1_1accessToMongodb_aeb181e120c083e402d742b84dff4634b} 
+\index{src.accessToMongodb@{src.accessToMongodb}!is\_conflicting\_collection@{is\_conflicting\_collection}}
+\index{is\_conflicting\_collection@{is\_conflicting\_collection}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{is\_conflicting\_collection()}{is\_conflicting\_collection()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+is\+\_\+conflicting\+\_\+collection (\begin{DoxyParamCaption}\item[{}]{id,  }\item[{}]{hash }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief Check si la collection existe dejà
+    @param id 
+    @param hash
+    @return True si une autre collection possèdent le même nom mais pas le même hash ou inversement, False sinon
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_a498b0593fef3c8e6d4c4ffa5984b8f63}\label{namespacesrc_1_1accessToMongodb_a498b0593fef3c8e6d4c4ffa5984b8f63} 
+\index{src.accessToMongodb@{src.accessToMongodb}!read\_all\_informations\_states@{read\_all\_informations\_states}}
+\index{read\_all\_informations\_states@{read\_all\_informations\_states}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{read\_all\_informations\_states()}{read\_all\_informations\_states()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+read\+\_\+all\+\_\+informations\+\_\+states (\begin{DoxyParamCaption}\item[{}]{id\+\_\+run }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief lecture de toutes les informations à chaque dt
+    @param id_run le numéro du run en cours
+    @return toutes informations de chaque dt
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_a7a4fc45bdeef1ff413760a7b7ecbe5ca}\label{namespacesrc_1_1accessToMongodb_a7a4fc45bdeef1ff413760a7b7ecbe5ca} 
+\index{src.accessToMongodb@{src.accessToMongodb}!read\_information\_state@{read\_information\_state}}
+\index{read\_information\_state@{read\_information\_state}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{read\_information\_state()}{read\_information\_state()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+read\+\_\+information\+\_\+state (\begin{DoxyParamCaption}\item[{}]{id\+\_\+run,  }\item[{}]{dt }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief lecture des informations calculées pour un temps dt
+    @param id_run le numéro du run en cours
+    @param dt
+    @return la matrice complexe au temps dt
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_a1d1b967dee707b445223260b5ddcb7df}\label{namespacesrc_1_1accessToMongodb_a1d1b967dee707b445223260b5ddcb7df} 
+\index{src.accessToMongodb@{src.accessToMongodb}!read\_potential@{read\_potential}}
+\index{read\_potential@{read\_potential}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{read\_potential()}{read\_potential()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+read\+\_\+potential (\begin{DoxyParamCaption}\item[{}]{id\+\_\+run }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief lecture du potentiel d'un run donné
+    @param id_run le numéro du run en cours
+    @return la matrice de potentiel
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_a76b6c69bce799c6a786c62c1972aec71}\label{namespacesrc_1_1accessToMongodb_a76b6c69bce799c6a786c62c1972aec71} 
+\index{src.accessToMongodb@{src.accessToMongodb}!write\_information\_state@{write\_information\_state}}
+\index{write\_information\_state@{write\_information\_state}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{write\_information\_state()}{write\_information\_state()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+write\+\_\+information\+\_\+state (\begin{DoxyParamCaption}\item[{}]{id\+\_\+run,  }\item[{}]{matrix\+\_\+reel,  }\item[{}]{matrix\+\_\+img,  }\item[{}]{dt,  }\item[{}]{norm }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief ajout des informations(matrices imaginaires et réels, normes et dt) pour un temps dt dans la collection du run
+    @param id_run le numéro du run en cours
+    @param matrix_reel
+    @param matrix_img
+    @param dt 
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_aa16fbd9d46f2eb6dda99e8448ee2a706}\label{namespacesrc_1_1accessToMongodb_aa16fbd9d46f2eb6dda99e8448ee2a706} 
+\index{src.accessToMongodb@{src.accessToMongodb}!write\_json@{write\_json}}
+\index{write\_json@{write\_json}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{write\_json()}{write\_json()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+write\+\_\+json (\begin{DoxyParamCaption}\item[{}]{data,  }\item[{}]{hash }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief Ecriture du json dans une nouvelle collection de la base de donnée
+    @param data dictionnaire json
+    @return l'avancement du run
+\end{DoxyVerb}
+ \Hypertarget{namespacesrc_1_1accessToMongodb_a7423437d296b7aeee99900d83bf785dd}\label{namespacesrc_1_1accessToMongodb_a7423437d296b7aeee99900d83bf785dd} 
+\index{src.accessToMongodb@{src.accessToMongodb}!write\_potential@{write\_potential}}
+\index{write\_potential@{write\_potential}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{write\_potential()}{write\_potential()}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+write\+\_\+potential (\begin{DoxyParamCaption}\item[{}]{id\+\_\+run,  }\item[{}]{matrix }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}    @brief ajoute le potentiel dans la collection du run
+    @param id_run le numéro du run en cours
+    @param matrix
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacesrc_1_1accessToMongodb_a83b4e3c9b2b3aec10bd6342a38843a4a}\label{namespacesrc_1_1accessToMongodb_a83b4e3c9b2b3aec10bd6342a38843a4a} 
+\index{src.accessToMongodb@{src.accessToMongodb}!client@{client}}
+\index{client@{client}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{client}{client}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+client = Mongo\+Client(\textquotesingle{}mongodb\+://\%s\+:\%s@\%s/\%s\textquotesingle{} \% (\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a8a71f6d6a07fc5c86a34ed84a907e6d9}{username}}, \mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a922e064eb29699ce9eed5aaa191140e2}{password}}, \mbox{\hyperlink{namespacesrc_1_1accessToMongodb_ad695c9901d64995e2c685fd9c26199e3}{host}}, \mbox{\hyperlink{namespacesrc_1_1accessToMongodb_aa70e35a7271e1014dce91e4bb5e3b3bf}{dbname}}))}
+
+\Hypertarget{namespacesrc_1_1accessToMongodb_ad08d497e1c606a8c13b7e8703cdfd52c}\label{namespacesrc_1_1accessToMongodb_ad08d497e1c606a8c13b7e8703cdfd52c} 
+\index{src.accessToMongodb@{src.accessToMongodb}!db@{db}}
+\index{db@{db}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{db}{db}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+db = \mbox{\hyperlink{namespacesrc_1_1accessToMongodb_a83b4e3c9b2b3aec10bd6342a38843a4a}{client}}\mbox{[}\mbox{\hyperlink{namespacesrc_1_1accessToMongodb_aa70e35a7271e1014dce91e4bb5e3b3bf}{dbname}}\mbox{]}}
+
+\Hypertarget{namespacesrc_1_1accessToMongodb_aa70e35a7271e1014dce91e4bb5e3b3bf}\label{namespacesrc_1_1accessToMongodb_aa70e35a7271e1014dce91e4bb5e3b3bf} 
+\index{src.accessToMongodb@{src.accessToMongodb}!dbname@{dbname}}
+\index{dbname@{dbname}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{dbname}{dbname}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+dbname}
+
+\Hypertarget{namespacesrc_1_1accessToMongodb_ad695c9901d64995e2c685fd9c26199e3}\label{namespacesrc_1_1accessToMongodb_ad695c9901d64995e2c685fd9c26199e3} 
+\index{src.accessToMongodb@{src.accessToMongodb}!host@{host}}
+\index{host@{host}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{host}{host}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+host}
+
+\Hypertarget{namespacesrc_1_1accessToMongodb_a922e064eb29699ce9eed5aaa191140e2}\label{namespacesrc_1_1accessToMongodb_a922e064eb29699ce9eed5aaa191140e2} 
+\index{src.accessToMongodb@{src.accessToMongodb}!password@{password}}
+\index{password@{password}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{password}{password}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+password}
+
+\Hypertarget{namespacesrc_1_1accessToMongodb_a8a71f6d6a07fc5c86a34ed84a907e6d9}\label{namespacesrc_1_1accessToMongodb_a8a71f6d6a07fc5c86a34ed84a907e6d9} 
+\index{src.accessToMongodb@{src.accessToMongodb}!username@{username}}
+\index{username@{username}!src.accessToMongodb@{src.accessToMongodb}}
+\doxysubsubsection{\texorpdfstring{username}{username}}
+{\footnotesize\ttfamily src.\+access\+To\+Mongodb.\+username}
+

@@ -1,0 +1,289 @@
+\doxysection{Solver Class Reference}
+\hypertarget{classSolver}{}\label{classSolver}\index{Solver@{Solver}}
+
+
+Implements finite difference schemes for solving the 2D time-\/dependent Schrödinger equation.  
+
+
+
+
+{\ttfamily \#include $<$Solver.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSolver_aceb4569d70f763c58e724bf42900534c}{Solver}} (const std\+::string \&, double, double, double, double, double, double, int, int, double, double eps=1e-\/7)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{classSolver}{Solver} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSolver_ad8bbd33e1d365baeb9064a180a3baff1}{initialize\+Wave\+Function}} (arma\+::mat, arma\+::mat)
+\begin{DoxyCompactList}\small\item\em Initialize the wave function from given real and imaginary matrices. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSolver_a924f54af675b3a3042f9255eeaf8db48}{initialize\+Potential}} (arma\+::mat)
+\begin{DoxyCompactList}\small\item\em Initialize potential from a given real matrix. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSolver_a1dbd60caf2831f30882e18b57e5dee2a}{update\+Grid}} ()
+\begin{DoxyCompactList}\small\item\em Computes a step of the simulation using the given finite difference scheme. \end{DoxyCompactList}\item 
+arma\+::mat \mbox{\hyperlink{classSolver_a8ae46d20545c4a03b1ce8ba3cf64ac9e}{calculate\+Probability\+Density}} ()
+\begin{DoxyCompactList}\small\item\em Calculate the probability density of the wave function. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSolver_aee8238f4ecd2ae7d5bab5fd00883851f}{get\+Norm}} ()
+\begin{DoxyCompactList}\small\item\em Calculates the norm of the wave function. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSolver_a32dcd55be6a4571058b5abd12cd3acab}{normalize\+Wave\+Function}} ()
+\begin{DoxyCompactList}\small\item\em Normalizes the wave function. \end{DoxyCompactList}\item 
+arma\+::mat \mbox{\hyperlink{classSolver_aef45512a59a7e6e436c92d23af51e2b6}{get\+Real\+Part}} () const
+\item 
+arma\+::mat \mbox{\hyperlink{classSolver_afa7576db971c1c806f61b61bb13e2649}{get\+Imaginary\+Part}} () const
+\item 
+arma\+::mat \mbox{\hyperlink{classSolver_a0d0643dc1530c19c4d76a1523d811190}{get\+Potential}} () const
+\item 
+double \mbox{\hyperlink{classSolver_a60e1ee99d3541ad9e55ec6961a3dd34f}{get\+Dx}} () const
+\item 
+double \mbox{\hyperlink{classSolver_a76979846928cac092a39ce1a9355bdc2}{get\+Dy}} () const
+\item 
+int \mbox{\hyperlink{classSolver_a032376a96797e14d6d71ccdc2253d52c}{get\+Nx}} () const
+\item 
+int \mbox{\hyperlink{classSolver_a6e1067f116a825d6a29b590abb6c02f7}{get\+Ny}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements finite difference schemes for solving the 2D time-\/dependent Schrödinger equation. 
+
+This class supports three numerical methods for solving the Schrödinger equation\+:
+\begin{DoxyItemize}
+\item FTCS (Forward Time Central Space)
+\item BTCS (Backward Time Central Space, implicit resolution)
+\item CTCS (Central Time Central Space, combines FTCS and BTCS) 
+\end{DoxyItemize}
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSolver_aceb4569d70f763c58e724bf42900534c}\label{classSolver_aceb4569d70f763c58e724bf42900534c} 
+\index{Solver@{Solver}!Solver@{Solver}}
+\index{Solver@{Solver}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{Solver()}{Solver()}}
+{\footnotesize\ttfamily Solver\+::\+Solver (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{met,  }\item[{double}]{mass,  }\item[{double}]{planck\+\_\+constant,  }\item[{double}]{x\+\_\+min,  }\item[{double}]{x\+\_\+max,  }\item[{double}]{y\+\_\+min,  }\item[{double}]{y\+\_\+max,  }\item[{int}]{size\+\_\+x,  }\item[{int}]{size\+\_\+y,  }\item[{double}]{delta\+\_\+t,  }\item[{double}]{eps = {\ttfamily 1e-\/7} }\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{classSolver}{Solver} object. 
+
+Construct a new \doxylink{classSolver}{Solver}\+:\+: \doxylink{classSolver}{Solver} object. Contains all the necessary member functions and attributes to compute a step of the Schrodinger equation.
+
+
+\begin{DoxyParams}{Parameters}
+{\em method} & a string describing the scheme that is to be used \+: "{}\+FTCS"{}, "{}\+BTCS"{} or "{}\+CTCS"{} \\
+\hline
+{\em mass} & The mass of the particle considered \\
+\hline
+{\em planck\+\_\+constant} & Value for the Planck constant hbar \\
+\hline
+{\em x\+\_\+min} & Minimum value for the x coordinate \\
+\hline
+{\em x\+\_\+max} & Maximum value for the x coordinate \\
+\hline
+{\em y\+\_\+min} & Minimum value for the y coordinate \\
+\hline
+{\em y\+\_\+max} & Maximum value for the y coordinate \\
+\hline
+{\em size\+\_\+x} & Number of desired subdivisions along the x axis \\
+\hline
+{\em size\+\_\+y} & Number of desired subdivisions along the y axis \\
+\hline
+{\em delta\+\_\+t} & Timestep value for the simulation \\
+\hline
+{\em eps} & Optional epsilon parameter for precision in implicit resolution. Default is 1e-\/5\\
+\hline
+{\em met} & The name of the method to be used. Only valid values are FTCS, BTCS and CTCS \\
+\hline
+{\em mass} & The mass of the particule considered \\
+\hline
+{\em planck\+\_\+constant} & Value for the Planck constant hbar \\
+\hline
+{\em x\+\_\+min} & Minimum value for the x coordinate \\
+\hline
+{\em x\+\_\+max} & Maximum value for the x coordinate \\
+\hline
+{\em y\+\_\+min} & Minimum value for the y coordinate \\
+\hline
+{\em y\+\_\+max} & Maximum value for the y coordinate \\
+\hline
+{\em size\+\_\+x} & Number of desired subdivisions along the x axis \\
+\hline
+{\em size\+\_\+y} & Number of desired subdivisions along the y axis \\
+\hline
+{\em delta\+\_\+t} & Timestep value for the simulation \\
+\hline
+{\em eps} & Optional epsilon parameter. Controls the precision target for implicit resolution. Default is 1e-\/5 \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSolver_a8ae46d20545c4a03b1ce8ba3cf64ac9e}\label{classSolver_a8ae46d20545c4a03b1ce8ba3cf64ac9e} 
+\index{Solver@{Solver}!calculateProbabilityDensity@{calculateProbabilityDensity}}
+\index{calculateProbabilityDensity@{calculateProbabilityDensity}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{calculateProbabilityDensity()}{calculateProbabilityDensity()}}
+{\footnotesize\ttfamily arma\+::mat Solver\+::calculate\+Probability\+Density (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Calculate the probability density of the wave function. 
+
+Returns a matrix of the probability density of the wave function.
+
+\begin{DoxyReturn}{Returns}
+arma\+::mat Probability density matrix
+
+arma\+::mat 
+\end{DoxyReturn}
+\Hypertarget{classSolver_a60e1ee99d3541ad9e55ec6961a3dd34f}\label{classSolver_a60e1ee99d3541ad9e55ec6961a3dd34f} 
+\index{Solver@{Solver}!getDx@{getDx}}
+\index{getDx@{getDx}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getDx()}{getDx()}}
+{\footnotesize\ttfamily double Solver\+::get\+Dx (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSolver_a76979846928cac092a39ce1a9355bdc2}\label{classSolver_a76979846928cac092a39ce1a9355bdc2} 
+\index{Solver@{Solver}!getDy@{getDy}}
+\index{getDy@{getDy}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getDy()}{getDy()}}
+{\footnotesize\ttfamily double Solver\+::get\+Dy (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSolver_afa7576db971c1c806f61b61bb13e2649}\label{classSolver_afa7576db971c1c806f61b61bb13e2649} 
+\index{Solver@{Solver}!getImaginaryPart@{getImaginaryPart}}
+\index{getImaginaryPart@{getImaginaryPart}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getImaginaryPart()}{getImaginaryPart()}}
+{\footnotesize\ttfamily arma\+::mat Solver\+::get\+Imaginary\+Part (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSolver_aee8238f4ecd2ae7d5bab5fd00883851f}\label{classSolver_aee8238f4ecd2ae7d5bab5fd00883851f} 
+\index{Solver@{Solver}!getNorm@{getNorm}}
+\index{getNorm@{getNorm}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getNorm()}{getNorm()}}
+{\footnotesize\ttfamily double Solver\+::get\+Norm (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Calculates the norm of the wave function. 
+
+Calculates the norm of the wave function from it\textquotesingle{}s probability density.
+
+\begin{DoxyReturn}{Returns}
+double Norm of the wave function
+\end{DoxyReturn}
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSolver_a8ae46d20545c4a03b1ce8ba3cf64ac9e}{calculate\+Probability\+Density} 
+\end{DoxySeeAlso}
+\begin{DoxyReturn}{Returns}
+double, the norm 
+\end{DoxyReturn}
+\Hypertarget{classSolver_a032376a96797e14d6d71ccdc2253d52c}\label{classSolver_a032376a96797e14d6d71ccdc2253d52c} 
+\index{Solver@{Solver}!getNx@{getNx}}
+\index{getNx@{getNx}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getNx()}{getNx()}}
+{\footnotesize\ttfamily int Solver\+::get\+Nx (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSolver_a6e1067f116a825d6a29b590abb6c02f7}\label{classSolver_a6e1067f116a825d6a29b590abb6c02f7} 
+\index{Solver@{Solver}!getNy@{getNy}}
+\index{getNy@{getNy}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getNy()}{getNy()}}
+{\footnotesize\ttfamily int Solver\+::get\+Ny (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSolver_a0d0643dc1530c19c4d76a1523d811190}\label{classSolver_a0d0643dc1530c19c4d76a1523d811190} 
+\index{Solver@{Solver}!getPotential@{getPotential}}
+\index{getPotential@{getPotential}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getPotential()}{getPotential()}}
+{\footnotesize\ttfamily arma\+::mat Solver\+::get\+Potential (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSolver_aef45512a59a7e6e436c92d23af51e2b6}\label{classSolver_aef45512a59a7e6e436c92d23af51e2b6} 
+\index{Solver@{Solver}!getRealPart@{getRealPart}}
+\index{getRealPart@{getRealPart}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getRealPart()}{getRealPart()}}
+{\footnotesize\ttfamily arma\+::mat Solver\+::get\+Real\+Part (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSolver_a924f54af675b3a3042f9255eeaf8db48}\label{classSolver_a924f54af675b3a3042f9255eeaf8db48} 
+\index{Solver@{Solver}!initializePotential@{initializePotential}}
+\index{initializePotential@{initializePotential}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{initializePotential()}{initializePotential()}}
+{\footnotesize\ttfamily void Solver\+::initialize\+Potential (\begin{DoxyParamCaption}\item[{arma\+::mat}]{V }\end{DoxyParamCaption})}
+
+
+
+Initialize potential from a given real matrix. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em V} & Potential matrix\\
+\hline
+{\em V} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSolver_ad8bbd33e1d365baeb9064a180a3baff1}\label{classSolver_ad8bbd33e1d365baeb9064a180a3baff1} 
+\index{Solver@{Solver}!initializeWaveFunction@{initializeWaveFunction}}
+\index{initializeWaveFunction@{initializeWaveFunction}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{initializeWaveFunction()}{initializeWaveFunction()}}
+{\footnotesize\ttfamily void Solver\+::initialize\+Wave\+Function (\begin{DoxyParamCaption}\item[{arma\+::mat}]{psi0\+\_\+real,  }\item[{arma\+::mat}]{psi0\+\_\+imaginary }\end{DoxyParamCaption})}
+
+
+
+Initialize the wave function from given real and imaginary matrices. 
+
+Initialize the wave function from a given matrix.
+
+
+\begin{DoxyParams}{Parameters}
+{\em psi0\+\_\+real} & Real part of the wave function \\
+\hline
+{\em psi0\+\_\+imaginary} & Imaginary part of the wave function \\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Normalizes the wave function if needed
+
+Normalizes the wave function if needed 
+\end{DoxyNote}
+
+\begin{DoxyParams}{Parameters}
+{\em psi0\+\_\+real} & real part of the wave function \\
+\hline
+{\em psi0\+\_\+imaginary} & imaginary part of the wave function \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSolver_a32dcd55be6a4571058b5abd12cd3acab}\label{classSolver_a32dcd55be6a4571058b5abd12cd3acab} 
+\index{Solver@{Solver}!normalizeWaveFunction@{normalizeWaveFunction}}
+\index{normalizeWaveFunction@{normalizeWaveFunction}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{normalizeWaveFunction()}{normalizeWaveFunction()}}
+{\footnotesize\ttfamily void Solver\+::normalize\+Wave\+Function (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Normalizes the wave function. 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSolver_aee8238f4ecd2ae7d5bab5fd00883851f}{get\+Norm} 
+\end{DoxySeeAlso}
+\Hypertarget{classSolver_a1dbd60caf2831f30882e18b57e5dee2a}\label{classSolver_a1dbd60caf2831f30882e18b57e5dee2a} 
+\index{Solver@{Solver}!updateGrid@{updateGrid}}
+\index{updateGrid@{updateGrid}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{updateGrid()}{updateGrid()}}
+{\footnotesize\ttfamily void Solver\+::update\+Grid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Computes a step of the simulation using the given finite difference scheme. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em method} & Numerical method to use\+: "{}\+FTCS"{}, "{}\+BTCS"{}, or "{}\+CTCS"{}\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Updates the attributes, 
+\end{DoxyNote}
+\begin{DoxySeeAlso}{See also}
+FTCS 
+
+BTCS 
+
+CTCS 
+\end{DoxySeeAlso}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/arry/\+Documents/ensiie/s4/prsa/prsa-\/prod/src/\mbox{\hyperlink{Solver_8h}{Solver.\+h}}\item 
+/home/arry/\+Documents/ensiie/s4/prsa/prsa-\/prod/src/\mbox{\hyperlink{Solver_8cpp}{Solver.\+cpp}}\end{DoxyCompactItemize}

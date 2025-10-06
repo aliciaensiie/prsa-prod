@@ -1,0 +1,93 @@
+\doxysection{Solver.\+h}
+\hypertarget{Solver_8h_source}{}\label{Solver_8h_source}\index{/home/arry/Documents/ensiie/s4/prsa/prsa-\/prod/src/Solver.h@{/home/arry/Documents/ensiie/s4/prsa/prsa-\/prod/src/Solver.h}}
+\mbox{\hyperlink{Solver_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SOLVER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SOLVER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <armadillo>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSolver}{Solver}}\ }
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{classSolver}{Solver}}(\textcolor{keyword}{const}\ std::string\&,\ \textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double},\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double}\ eps\ =\ 1e-\/7);}
+\DoxyCodeLine{00036\ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSolver_ad8bbd33e1d365baeb9064a180a3baff1}{initializeWaveFunction}}(arma::mat,\ arma::mat);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSolver_a924f54af675b3a3042f9255eeaf8db48}{initializePotential}}(arma::mat);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSolver_a1dbd60caf2831f30882e18b57e5dee2a}{updateGrid}}();}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ arma::mat\ \mbox{\hyperlink{classSolver_a8ae46d20545c4a03b1ce8ba3cf64ac9e}{calculateProbabilityDensity}}();}
+\DoxyCodeLine{00066\ \ \ \ \ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSolver_aee8238f4ecd2ae7d5bab5fd00883851f}{getNorm}}();}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSolver_a32dcd55be6a4571058b5abd12cd3acab}{normalizeWaveFunction}}();}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ Getter\ methods}}
+\DoxyCodeLine{00080\ \ \ \ \ arma::mat\ \mbox{\hyperlink{classSolver_aef45512a59a7e6e436c92d23af51e2b6}{getRealPart}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ real;\ \}}
+\DoxyCodeLine{00081\ \ \ \ \ arma::mat\ \mbox{\hyperlink{classSolver_afa7576db971c1c806f61b61bb13e2649}{getImaginaryPart}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ imaginary;\ \}}
+\DoxyCodeLine{00082\ \ \ \ \ arma::mat\ \mbox{\hyperlink{classSolver_a0d0643dc1530c19c4d76a1523d811190}{getPotential}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ potential;\ \}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSolver_a60e1ee99d3541ad9e55ec6961a3dd34f}{getDx}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ dx;\ \}}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSolver_a76979846928cac092a39ce1a9355bdc2}{getDy}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ dy;\ \}}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSolver_a032376a96797e14d6d71ccdc2253d52c}{getNx}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ nx;\ \}}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSolver_a6e1067f116a825d6a29b590abb6c02f7}{getNy}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ ny;\ \}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{comment}{//\ Physical\ parameters}}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{double}\ m;\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{double}\ hbar;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{double}\ dx;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{double}\ dy;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{double}\ dt;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{int}\ nx;\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{int}\ ny;\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{double}\ epsilon;\ \ \ \ }
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ std::string\ method;\ \textcolor{comment}{//\ Finite\ difference\ scheme\ to\ be\ used}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{comment}{//\ Wave\ function\ components}}
+\DoxyCodeLine{00102\ \ \ \ \ arma::mat\ real;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00103\ \ \ \ \ arma::mat\ imaginary;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{comment}{//\ Potential\ matrix}}
+\DoxyCodeLine{00106\ \ \ \ \ arma::mat\ potential;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ Initialize\ padded\ matrices.\ For\ manipulating\ coefficients\ with\ armadilllo\ submatrix\ views}}
+\DoxyCodeLine{00109\ \ \ \ \ arma::mat\ padded\_real;}
+\DoxyCodeLine{00110\ \ \ \ \ arma::mat\ padded\_imaginary;}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{comment}{//\ Initialize\ matrices\ for\ solving\ implicit\ method}}
+\DoxyCodeLine{00114\ \ \ \ \ arma::mat\ implicit\_real;}
+\DoxyCodeLine{00115\ \ \ \ \ arma::mat\ implicit\_imaginary;}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ arma::mat\ padded\_implicit\_real;}
+\DoxyCodeLine{00118\ \ \ \ \ arma::mat\ padded\_implicit\_imaginary;}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{comment}{//\ //\ Intermediate\ calculation\ matrices\ for\ different\ methods}}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{//\ arma::mat\ ftcs\_real;\ \ \ \ \ \ \ \ \ \ \ ///<\ Real\ part\ from\ Forward\ Time\ Central\ Space\ method}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ arma::mat\ ftcs\_imaginary;\ \ \ \ \ \ ///<\ Imaginary\ part\ from\ Forward\ Time\ Central\ Space\ method}}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{comment}{//\ arma::mat\ padded\_ftcs\_real;\ \ \ \ \ \ \ \ \ ///<\ Padded\ real\ part\ for\ FTCS}}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{comment}{//\ arma::mat\ padded\_ftcs\_imaginary;\ \ \ \ ///<\ Padded\ imaginary\ part\ for\ FTCS}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ arma::mat\ btcs\_real;\ \ \ \ \ \ \ \ \ \ \ ///<\ Real\ part\ from\ Backward\ Time\ Central\ Space\ method}}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{//\ arma::mat\ btcs\_imaginary;\ \ \ \ \ \ ///<\ Imaginary\ part\ from\ Backward\ Time\ Central\ Space\ method}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{comment}{//\ arma::mat\ padded\_btcs\_real;\ \ \ \ \ \ \ \ ///<\ Padded\ real\ part\ for\ implicit\ method}}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ arma::mat\ padded\_btcs\_imaginary;\ \ \ ///<\ Padded\ imaginary\ part\ for\ implicit\ method}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{//\ Private\ method\ implementations\ for\ numerical\ schemes}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ FTCS();}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{double}\ convergenceError();}
+\DoxyCodeLine{00144\ \ \ \ \ }
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{void}\ BTCS();}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordtype}{void}\ CTCS();}
+\DoxyCodeLine{00156\ \};}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SOLVER\_H}}
+
+\end{DoxyCode}
